@@ -472,8 +472,8 @@ function msSync() {
 function msTempo() {
   const ms = navigator.mediaSession, m = ms && ms.metadata; if (!m) return;
   const t = U.tmr, r = U.riposo, sec = r ? r.sec : t ? t.rest : null; if (sec == null) return;
-  const base = MSK.split('|')[0], nuovo = base + ' · ' + mmss(sec);
-  try { if (m.title !== nuovo) m.title = nuovo; } catch (e) {}
+  const nuovo = mmss(sec) + '  ·  ' + MSK.split('|')[1];
+  try { if (m.artist !== nuovo) m.artist = nuovo; } catch (e) {}
 }
 function aggiorna() {
   msTempo();
