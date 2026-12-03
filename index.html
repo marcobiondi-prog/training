@@ -19,7 +19,7 @@
    PICTURE: l'anello di progressione grande sopra la foto dell'allenamento
    COLOUR and TYPE: acqua, azzurro deciso, verde per il fatto; Arial
    LAYOUT: una colonna mobile fino a 480px, menu in vetro in basso */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f3f6fb,#0b1220);--surface:light-dark(#fff,#141d2e);--muted-bg:light-dark(#e9eff7,#1c2840);
 --ink:light-dark(#0f1a2b,#eef3fa);--ink-muted:light-dark(#56657c,#97a7bd);--accent:light-dark(#2f6fd0,#5b9bff);
 --on-accent:#fff;--accent-soft:light-dark(#e3eefc,#1b2b45);--accent-ink:light-dark(#1d4f9e,#a9cbff);
@@ -322,14 +322,14 @@ const RIPOSI = [15, 30, 60, 90];
 
 /* stato */
 const KEY = 'allenamento-web-v1';
-const D = { piano: PIANO(), completati: {}, conteggi: {}, tema: 'auto', riposoIdx: 1, giorno: '' };
+const D = { piano: PIANO(), completati: {}, conteggi: {}, tema: 'light', riposoIdx: 1, giorno: '' };
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (s) {
     if (Array.isArray(s.piano) && s.piano.length === 7 && s.piano.every((g) => g && Array.isArray(g.lista) && g.lista.length)) D.piano = s.piano;
     if (s.completati && typeof s.completati === 'object') D.completati = s.completati;
     if (s.conteggi && typeof s.conteggi === 'object') D.conteggi = s.conteggi;
-    if (['auto', 'light', 'dark'].includes(s.tema)) D.tema = s.tema;
+    if (['light', 'dark'].includes(s.tema)) D.tema = s.tema;
     if (s.riposoIdx >= 0 && s.riposoIdx <= 3) D.riposoIdx = s.riposoIdx;
     D.giorno = s.giorno || '';
   }
@@ -519,7 +519,7 @@ function vProfilo() {
   const tot = Object.keys(D.completati).length, es = Object.values(D.conteggi).reduce((a, b) => a + b, 0);
   return `<div class="pr"><h1>Profilo</h1>
   <div class="stat" style="margin-top:16px"><div class="box"><small class="eyebrow">Schede completate</small><b>${tot}</b></div><div class="box"><small class="eyebrow">Esercizi fatti</small><b>${es}</b></div></div>
-  <div class="sez"><b>Tema</b><div class="seg">${[['auto', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([v, t]) => `<button data-a="tema" data-v="${v}" aria-pressed="${D.tema === v}">${t}</button>`).join('')}</div></div>
+  <div class="sez"><b>Tema</b><div class="seg">${[['light', 'Chiaro'], ['dark', 'Scuro']].map(([v, t]) => `<button data-a="tema" data-v="${v}" aria-pressed="${D.tema === v}">${t}</button>`).join('')}</div></div>
   <div class="sez"><b>Riposo tra gli esercizi</b><div class="seg">${RIPOSI.map((s, i) => `<button data-a="rip" data-v="${i}" aria-pressed="${D.riposoIdx === i}">${s} s</button>`).join('')}</div></div>
   <div class="sez"><b>Dati</b><p class="vuoto">I tuoi progressi restano salvati in questo browser, anche dopo averlo chiuso.</p>
   ${U.conferma ? '<div class="box"><p style="margin:0 0 12px">Cancellare schede, storico e statistiche? Non si può annullare.</p><div style="display:flex;gap:10px"><button class="btn s" data-a="noreset">Annulla</button><button class="btn p" style="background:#d23c3c" data-a="sireset">Cancella tutto</button></div></div>' : '<button class="btn s grande" data-a="chiedireset">Azzera tutti i dati</button>'}</div></div>`;
@@ -640,7 +640,7 @@ document.addEventListener('click', (ev) => {
     case 'rip': D.riposoIdx = +v; salva(); render(); break;
     case 'chiedireset': U.conferma = true; render(); break;
     case 'noreset': U.conferma = false; render(); break;
-    case 'sireset': try { localStorage.removeItem(KEY); } catch (e) {} D.piano = PIANO(); D.completati = {}; D.conteggi = {}; D.tema = 'auto'; D.riposoIdx = 1; U.conferma = false; salva(); render(); break;
+    case 'sireset': try { localStorage.removeItem(KEY); } catch (e) {} D.piano = PIANO(); D.completati = {}; D.conteggi = {}; D.tema = 'light'; D.riposoIdx = 1; U.conferma = false; salva(); render(); break;
   }
 });
 document.addEventListener('input', (ev) => {
