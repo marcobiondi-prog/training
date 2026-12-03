@@ -1,0 +1,4 @@
+Metti qui i video della modalità guidata.
+Ogni video ha lo stesso nome della foto in img/, ma con estensione .mp4
+(es. img/squat.jpg -> vid/squat.mp4). Consigliato: MP4 H.264, verticale o 4:3, 5-10 s in loop, senza audio, sotto 2 MB.
+Se un video manca, si vede la foto.

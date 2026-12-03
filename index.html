@@ -121,11 +121,11 @@ h2{margin:0;font-size:22px;line-height:1.2}
 .step button{width:36px;height:36px;border:0;border-radius:50%;background:var(--surface);font-weight:700;font-size:18px}
 .guida{position:fixed;inset:0;z-index:9;background:#0b1220;color:#fff;display:flex;flex-direction:column}
 .guida .fx{position:relative;flex:0 0 min(42vh,360px)}
-.guida .fx img{width:100%;height:100%;object-fit:cover}
+.guida .fx img,.guida .fx video{width:100%;height:100%;object-fit:cover;display:block;background:#0b1220}
 .guida .fx::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,18,32,.35),transparent 30%,transparent 60%,#0b1220)}
-.guida .cnt{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 28px;gap:6px;max-width:520px;margin:0 auto;width:100%}
+.guida .cnt{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 28px;gap:6px;max-width:520px;margin:0 auto;width:100%}
 .guida .tempo{font-size:clamp(64px,22vw,96px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-top:10px}
-.guida .ctr{display:flex;align-items:center;justify-content:space-between;padding:0 28px calc(36px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;width:100%}
+.guida .ctr{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:16px;padding:16px 28px calc(24px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;width:100%}
 .gb{position:absolute;z-index:1;top:calc(16px + env(safe-area-inset-top));border:0;border-radius:999px;background:rgba(11,18,32,.6);color:#fff}
 .vuoto{color:var(--ink-muted);margin:0}
 .err{color:#d23c3c;margin:0;font-size:14px}
@@ -163,6 +163,7 @@ h2{margin:0;font-size:22px;line-height:1.2}
  .guida .fx::after{background:linear-gradient(to right,transparent 60%,#0b1220),linear-gradient(to bottom,rgba(11,18,32,.4),transparent 25%)}
  .guida .gd{justify-content:center;gap:40px}
  .guida .cnt{flex:none;gap:10px}
+ .guida .ctr{flex:none}
  .guida .tempo{font-size:140px}
 }
 @media (min-width:900px) and (orientation:portrait){
@@ -550,6 +551,8 @@ function vCrea() {
   ${c.errore ? `<p class="err" role="alert">${esc(c.errore)}</p>` : ''}
   <button class="btn p" style="flex:none;height:56px" data-a="salvacrea">Salva per ${GG[U.g]}</button></div></div>`;
 }
+const vid = (f) => String(f).replace(/^img\//, 'vid/').replace(/\.jpg$/, '.mp4');
+let GV = { src: '', t: 0 };
 function vGuida() {
   const L = S().lista, f = S().fatti;
   let foto, passo, fase, col, nome, sotto, tempo, w, run = false, avanti, playLbl;
@@ -558,11 +561,11 @@ function vGuida() {
   else { const e = L[U.gi], d = durata(e.dose), t = U.tmr && U.tmr.i === U.gi ? U.tmr : null, rest = t ? t.rest : d.sec; run = !!(t && t.run);
     foto = e.foto; passo = 'Esercizio ' + (U.gi + 1) + ' di ' + L.length; fase = d.serie > 1 ? 'Serie ' + (t ? t.serie : 1) + ' di ' + d.serie : 'Una serie'; col = '#7fb0ff'; nome = esc(e.nome); sotto = esc(e.dose + ' · ' + e.spiega); tempo = mmss(rest); w = Math.round((1 - rest / d.sec) * 100);
     avanti = f.filter((x, j) => !x && j !== U.gi).length ? 'Avanti →' : 'Fine ✓'; playLbl = run ? 'Pausa' : 'Avvia'; }
-  return `<div class="guida" role="dialog" aria-modal="true" aria-label="Modalità guidata"><div class="fx"><img src="${esc(foto)}" alt=""><span class="gb" style="left:20px;padding:6px 12px;font-size:13px;font-weight:700">${passo}</span><button class="gb x" style="right:16px;background:rgba(11,18,32,.6);color:#fff" data-a="chiudiguida" aria-label="Chiudi modalità guidata">✕</button></div>
+  return `<div class="guida" role="dialog" aria-modal="true" aria-label="Modalità guidata"><div class="fx"><video id="gv" src="${esc(vid(foto))}" poster="${esc(foto)}" muted loop playsinline preload="auto" data-run="${run || !!U.riposo}" aria-hidden="true"></video><span class="gb" style="left:20px;padding:6px 12px;font-size:13px;font-weight:700">${passo}</span><button class="gb x" style="right:16px;background:rgba(11,18,32,.6);color:#fff" data-a="chiudiguida" aria-label="Chiudi modalità guidata">✕</button></div>
   <div class="gd"><div class="cnt"><span style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${col}">${fase}</span><span style="font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.2">${nome}</span><span style="font-size:15px;opacity:.75">${sotto}</span>
   <span class="tempo" id="gt" aria-live="off">${tempo}</span><span style="width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:10px"><span id="gb" style="display:block;height:100%;width:${w}%;background:${col};transition:width 1s linear"></span></span></div>
   <div class="ctr"><button data-a="greset" aria-label="Ricomincia la serie" style="width:56px;height:56px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center">${I.reset}</button>
-  <button data-a="gplay" aria-label="${playLbl}" style="width:88px;height:88px;border:0;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transform:scale(1.6)">${run ? I.pausa : I.play}</button>
+  <button data-a="gplay" aria-label="${playLbl}" style="width:96px;height:96px;border:0;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;">${run ? I.pausa : I.play}</button>
   <button data-a="gavanti" style="height:56px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#0b1220;font-weight:700;font-size:16px">${avanti}</button></div></div></div>`;
 }
 
@@ -575,8 +578,10 @@ function render() {
   if (U.tab === 'oggi' && U.riposo && !U.guida) ex += `<div class="riposo vetro" role="status"><b id="rs">${U.riposo.sec}</b><span style="flex:1;font-size:13px;color:var(--ink-muted)">Riposo prima del prossimo esercizio</span><button class="btn p" style="flex:none;padding:0 20px;height:44px" data-a="salta">Salta</button></div>`;
   if (U.det) ex += vDettaglio();
   if (U.crea) ex += vCrea();
+  const v0 = $('#gv'); if (v0) GV = { src: v0.getAttribute('src'), t: v0.currentTime };
   if (U.guida) ex += vGuida();
   $('#extra').innerHTML = ex;
+  const v = $('#gv'); if (v) { if (v.getAttribute('src') === GV.src) v.currentTime = GV.t; if (v.dataset.run === 'true') v.play().catch(() => {}); else v.pause(); }
   document.body.style.overflow = U.det || U.crea || U.guida ? 'hidden' : '';
   $('#nav').innerHTML = [['oggi', 'Oggi'], ['programmi', 'Programmi'], ['storico', 'Storico'], ['profilo', 'Profilo']].map(([id, t]) => `<button data-a="tab" data-v="${id}" ${U.tab === id ? 'aria-current="page"' : ''}>${I[id]}${t}</button>`).join('');
 }
