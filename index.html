@@ -374,7 +374,9 @@ function musica(idx) {
   } catch (e) {}
 }
 function fermaMusica() { if (!MUS) return; clearInterval(MUS.id); try { const g = MUS.out.gain, t = AC.currentTime, o = MUS.out; g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.2); setTimeout(() => o.disconnect(), 300); } catch (e) {} MUS = null; }
-function bip(f, rit = 0) { const ac = ctx(); if (!ac) return; try { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + rit; o.frequency.value = f; g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.15); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.16); } catch (e) {} }
+let BIP = null;
+const bipOut = (ac) => { if (!BIP) { const boost = ac.createGain(), lim = ac.createDynamicsCompressor(); boost.gain.value = 2.5; lim.threshold.value = -1; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.05; boost.connect(lim); lim.connect(ac.destination); BIP = boost; } return BIP; };
+function bip(f, rit = 0) { const ac = ctx(); if (!ac) return; try { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + rit; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2); o.connect(g); g.connect(bipOut(ac)); o.start(t); o.stop(t + 0.21); } catch (e) {} }
 const vibra = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
 /* timer esercizio e riposo */
