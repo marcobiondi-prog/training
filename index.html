@@ -59,6 +59,7 @@ h2{margin:0;font-size:22px;line-height:1.2}
 .azioni{display:flex;gap:10px;margin:14px 0}
 .btn{flex:1;height:52px;border-radius:999px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;border:0}
 .btn.p{background:var(--accent);color:var(--on-accent)}.btn.s{background:var(--surface);border:1.5px solid var(--border-strong)}
+.btn.grande{flex:none;width:100%;height:60px;font-size:17px;color:#d23c3c;border-color:color-mix(in srgb,#d23c3c 45%,var(--border-strong))}
 .fatto-box{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--success);color:#fff;margin-bottom:12px;animation:cade .55s cubic-bezier(.2,.8,.2,1) both}
 .fatto-box i{width:32px;height:32px;flex:none;border-radius:50%;background:#fff;color:var(--success);display:grid;place-items:center;font-style:normal;font-weight:700}
 .lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -520,7 +521,7 @@ function vProfilo() {
   <div class="sez"><b>Tema</b><div class="seg">${[['auto', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([v, t]) => `<button data-a="tema" data-v="${v}" aria-pressed="${D.tema === v}">${t}</button>`).join('')}</div></div>
   <div class="sez"><b>Riposo tra gli esercizi</b><div class="seg">${RIPOSI.map((s, i) => `<button data-a="rip" data-v="${i}" aria-pressed="${D.riposoIdx === i}">${s} s</button>`).join('')}</div></div>
   <div class="sez"><b>Dati</b><p class="vuoto">I tuoi progressi restano salvati in questo browser, anche dopo averlo chiuso.</p>
-  ${U.conferma ? '<div class="box"><p style="margin:0 0 12px">Cancellare schede, storico e statistiche? Non si può annullare.</p><div style="display:flex;gap:10px"><button class="btn s" data-a="noreset">Annulla</button><button class="btn p" style="background:#d23c3c" data-a="sireset">Cancella tutto</button></div></div>' : '<button class="btn s" style="width:100%" data-a="chiedireset">Azzera tutti i dati</button>'}</div></div>`;
+  ${U.conferma ? '<div class="box"><p style="margin:0 0 12px">Cancellare schede, storico e statistiche? Non si può annullare.</p><div style="display:flex;gap:10px"><button class="btn s" data-a="noreset">Annulla</button><button class="btn p" style="background:#d23c3c" data-a="sireset">Cancella tutto</button></div></div>' : '<button class="btn s grande" data-a="chiedireset">Azzera tutti i dati</button>'}</div></div>`;
 }
 function vDettaglio() {
   const p = PROG.find((x) => x.id === U.det); if (!p) return '';
