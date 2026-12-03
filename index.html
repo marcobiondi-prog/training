@@ -127,6 +127,53 @@ h2{margin:0;font-size:22px;line-height:1.2}
 .gb{position:absolute;z-index:1;top:calc(16px + env(safe-area-inset-top));border:0;border-radius:999px;background:rgba(11,18,32,.6);color:#fff}
 .vuoto{color:var(--ink-muted);margin:0}
 .err{color:#d23c3c;margin:0;font-size:14px}
+.gd{flex:1;display:flex;flex-direction:column}
+.plist-g{display:flex;flex-direction:column;gap:10px}
+@media (hover:hover){.voce:hover{border-color:var(--accent)}.voce.si:hover{border-color:var(--ink)}.prog:hover,.gg:hover,.dg:hover,.chip:hover{border-color:var(--accent)}.btn:hover{filter:brightness(1.06)}}
+/* Tablet e Surface Pro 9: ~1440×960 in orizzontale, ~960×1440 in verticale */
+@media (min-width:900px){
+ body{font-size:17px}
+ .app{max-width:1400px;padding:calc(28px + env(safe-area-inset-top)) 40px 40px calc(140px + env(safe-area-inset-left))}
+ .nav{left:calc(20px + env(safe-area-inset-left));top:50%;bottom:auto;transform:translateY(-50%);width:auto;flex-direction:column;gap:6px;border-radius:30px;padding:8px}
+ .nav button{flex:none;width:92px;height:76px;border-radius:22px;font-size:13px}
+ .oggi-g{display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:48px;align-items:start}
+ .col-sx{position:sticky;top:28px}
+ .hero{position:fixed;top:0;left:0;right:auto;width:calc(140px + min(520px,40vw));height:100vh}
+ .hero::after{background:linear-gradient(to right,transparent 0%,transparent 55%,var(--bg) 100%),linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 25%,transparent) 30%,color-mix(in srgb,var(--bg) 40%,transparent) 70%,var(--bg) 100%)}
+ .titolo{text-align:left}.giorni{margin:14px 0 0;padding:8px 2px 6px;scroll-padding:0}
+ .anello{width:300px;margin:22px auto 10px}
+ .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding-top:56px}
+ .voce{min-height:150px}.voce img{width:104px;height:104px}.voce .n{font-size:18px}.voce .sp{font-size:14px;line-height:20px}
+ .riposo{left:auto;right:40px;transform:none;bottom:32px;width:420px}
+ h1{font-size:36px}
+ .campo{max-width:720px}
+ .plist-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+ .prog img{width:88px;height:88px}
+ .st-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+ .grafico{height:220px}.dg{height:88px}
+ .pr{max-width:680px}
+ .ov{background:color-mix(in srgb,#000 45%,transparent);padding:40px 0}
+ .ov .in{width:min(760px,92%);max-width:none;margin:0 auto;background:var(--bg);border-radius:28px;padding:28px}
+ .ov .det-img{width:min(760px,92%);max-width:none}.ov .det-img img{height:320px!important;border-radius:28px 28px 0 0}
+ .ov .det-img+.in{border-radius:0 0 28px 28px}
+ .guida{flex-direction:row}
+ .guida .fx{flex:0 0 50%;height:100%}
+ .guida .fx::after{background:linear-gradient(to right,transparent 60%,#0b1220),linear-gradient(to bottom,rgba(11,18,32,.4),transparent 25%)}
+ .guida .gd{justify-content:center;gap:40px}
+ .guida .cnt{flex:none;gap:10px}
+ .guida .tempo{font-size:140px}
+}
+@media (min-width:900px) and (orientation:portrait){
+ .oggi-g{grid-template-columns:1fr}
+ .col-sx{position:static;max-width:640px;margin:0 auto;width:100%}
+ .titolo{text-align:center}
+ .hero{width:100%;height:640px;position:absolute;top:120px}
+ .hero::after{background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 20%,transparent) 18%,color-mix(in srgb,var(--bg) 55%,transparent) 60%,var(--bg) 100%)}
+ .lista{padding-top:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guida{flex-direction:column}.guida .fx{flex:0 0 45%;height:auto}
+ .guida .fx::after{background:linear-gradient(to bottom,rgba(11,18,32,.35),transparent 30%,transparent 60%,#0b1220)}
+ .st-g{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -421,13 +468,13 @@ function vOggi() {
         <button class="trasp" data-a="reset" data-i="${i}" aria-label="Azzera timer">${I.reset}</button></div></div></li>`;
   }).join('');
   const html = `<div class="hero" aria-hidden="true"><img src="${esc(g.foto)}" alt=""></div>
-  <div class="z"><div class="top"><span class="eyebrow">${cap(lungo(giornoData(U.g)))}</span><button class="pill" data-a="azzera">Azzera</button></div>
+  <div class="z oggi-g"><div class="col-sx"><div class="top"><span class="eyebrow">${cap(lungo(giornoData(U.g)))}</span><button class="pill" data-a="azzera">Azzera</button></div>
   <div class="titolo"><h1>${oggi ? 'Allenamento di oggi' : 'Allenamento di ' + GG[U.g]}</h1><span class="badge">${esc(g.titolo)}</span><p class="conta">${n} di ${tot} esercizi fatti</p></div>
   <div class="giorni" id="giorni" role="group" aria-label="Schede della settimana">${giorni}</div>
   <div class="anello" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${perc}" aria-label="Avanzamento"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--track)" stroke-width="16"/><circle cx="100" cy="100" r="86" fill="none" stroke="${n === tot && tot ? 'var(--success)' : 'var(--accent)'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="${off}"/></svg><div class="c"><span class="perc">${perc}%</span><span style="color:var(--ink-muted)">${n} su ${tot}</span></div></div>
   <div class="azioni"><button class="btn p" data-a="guida">${I.play} Modalità guidata</button><button class="btn s" data-a="crea">+ Crea scheda</button></div>
   ${fatta ? `<div class="fatto-box" role="status"><i>✓</i><span><b style="display:block">Scheda completata</b><small>${esc(g.titolo)} · ${GG[U.g]} segnato nello Storico</small></span></div>` : ''}
-  <ul class="lista${U.anim ? ' cascata' : ''}">${voci}</ul></div>`;
+  </div><div class="col-dx"><ul class="lista${U.anim ? ' cascata' : ''}">${voci}</ul></div></div>`;
   U.anim = false;
   return html;
 }
@@ -437,7 +484,7 @@ function filtrati() {
 }
 function listaProg() {
   const r = filtrati();
-  return `<p class="vuoto" style="margin:4px 0 10px">${r.length} allenamenti</p><div style="display:flex;flex-direction:column;gap:10px">${r.slice(0, U.quanti).map((p) => `<button class="prog" data-a="det" data-id="${p.id}"><img src="${esc(p.foto)}" alt=""><span class="tx"><b>${esc(p.titolo)}</b><small>${esc(p.meta)}</small><span class="liv">${p.livello}</span></span></button>`).join('')}</div>
+  return `<p class="vuoto" style="margin:4px 0 10px">${r.length} allenamenti</p><div class="plist-g">${r.slice(0, U.quanti).map((p) => `<button class="prog" data-a="det" data-id="${p.id}"><img src="${esc(p.foto)}" alt=""><span class="tx"><b>${esc(p.titolo)}</b><small>${esc(p.meta)}</small><span class="liv">${p.livello}</span></span></button>`).join('')}</div>
   ${r.length > U.quanti ? '<button class="btn s" style="width:100%;margin-top:12px" data-a="altri">Mostra altri</button>' : ''}${r.length ? '' : '<p class="vuoto">Nessun allenamento trovato. Prova un’altra parola.</p>'}`;
 }
 function vProgrammi() {
@@ -460,23 +507,23 @@ function vStorico() {
   const fatteS = sett.filter((x) => D.completati[iso(x)]).length;
   const a0 = sett[0], a6 = sett[6];
   return `<h1>Storico</h1>
-  <div class="stat" style="margin-top:16px"><div class="box"><small class="eyebrow">Serie attuale</small><b>${serie} ${serie === 1 ? 'giorno' : 'giorni'}</b></div><div class="box"><small class="eyebrow">Questa settimana</small><b>${fatteS} di 7</b></div></div>
-  <div class="sez"><b>${a0.getDate()}${a0.getMonth() !== a6.getMonth() ? ' ' + MESI[a0.getMonth()] : ''} – ${a6.getDate()} ${MESI[a6.getMonth()]}</b><div class="griglia">${grid}</div><div class="box">${det}</div></div>
+  <div class="st-g"><div><div class="stat" style="margin-top:16px"><div class="box"><small class="eyebrow">Serie attuale</small><b>${serie} ${serie === 1 ? 'giorno' : 'giorni'}</b></div><div class="box"><small class="eyebrow">Questa settimana</small><b>${fatteS} di 7</b></div></div>
+  <div class="sez"><b>${a0.getDate()}${a0.getMonth() !== a6.getMonth() ? ' ' + MESI[a0.getMonth()] : ''} – ${a6.getDate()} ${MESI[a6.getMonth()]}</b><div class="griglia">${grid}</div><div class="box">${det}</div></div></div><div>
   <div class="sez box"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>Esercizi fatti</b><small style="color:var(--ink-muted)">${totS} questa settimana</small></div><div class="grafico">${barre}</div><div class="lett">${sett.map((x, i) => `<span style="${i === gi ? 'color:var(--accent);font-weight:700' : ''}">${'LMMGVSD'[i]}</span>`).join('')}</div></div>
-  <div class="sez"><b>Giorni completati</b>${chiavi.length ? chiavi.slice(0, 40).map((k) => { const [y, m, g] = k.split('-').map(Number); return `<div class="riga"><span class="ok-t" aria-hidden="true">✓</span><span style="flex:1"><b style="display:block">${cap(lungo(new Date(y, m - 1, g)))}</b><small style="color:var(--ink-muted)">${esc(D.completati[k].titolo)}</small></span><small style="color:var(--success);font-weight:700">Completato</small></div>`; }).join('') : '<p class="vuoto">Ancora nessun giorno completato. Finisci tutti gli esercizi di una scheda per vedere qui la spunta.</p>'}</div>`;
+  <div class="sez"><b>Giorni completati</b>${chiavi.length ? chiavi.slice(0, 40).map((k) => { const [y, m, g] = k.split('-').map(Number); return `<div class="riga"><span class="ok-t" aria-hidden="true">✓</span><span style="flex:1"><b style="display:block">${cap(lungo(new Date(y, m - 1, g)))}</b><small style="color:var(--ink-muted)">${esc(D.completati[k].titolo)}</small></span><small style="color:var(--success);font-weight:700">Completato</small></div>`; }).join('') : '<p class="vuoto">Ancora nessun giorno completato. Finisci tutti gli esercizi di una scheda per vedere qui la spunta.</p>'}</div></div></div>`;
 }
 function vProfilo() {
   const tot = Object.keys(D.completati).length, es = Object.values(D.conteggi).reduce((a, b) => a + b, 0);
-  return `<h1>Profilo</h1>
+  return `<div class="pr"><h1>Profilo</h1>
   <div class="stat" style="margin-top:16px"><div class="box"><small class="eyebrow">Schede completate</small><b>${tot}</b></div><div class="box"><small class="eyebrow">Esercizi fatti</small><b>${es}</b></div></div>
   <div class="sez"><b>Tema</b><div class="seg">${[['auto', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([v, t]) => `<button data-a="tema" data-v="${v}" aria-pressed="${D.tema === v}">${t}</button>`).join('')}</div></div>
   <div class="sez"><b>Riposo tra gli esercizi</b><div class="seg">${RIPOSI.map((s, i) => `<button data-a="rip" data-v="${i}" aria-pressed="${D.riposoIdx === i}">${s} s</button>`).join('')}</div></div>
   <div class="sez"><b>Dati</b><p class="vuoto">I tuoi progressi restano salvati in questo browser, anche dopo averlo chiuso.</p>
-  ${U.conferma ? '<div class="box"><p style="margin:0 0 12px">Cancellare schede, storico e statistiche? Non si può annullare.</p><div style="display:flex;gap:10px"><button class="btn s" data-a="noreset">Annulla</button><button class="btn p" style="background:#d23c3c" data-a="sireset">Cancella tutto</button></div></div>' : '<button class="btn s" style="width:100%" data-a="chiedireset">Azzera tutti i dati</button>'}</div>`;
+  ${U.conferma ? '<div class="box"><p style="margin:0 0 12px">Cancellare schede, storico e statistiche? Non si può annullare.</p><div style="display:flex;gap:10px"><button class="btn s" data-a="noreset">Annulla</button><button class="btn p" style="background:#d23c3c" data-a="sireset">Cancella tutto</button></div></div>' : '<button class="btn s" style="width:100%" data-a="chiedireset">Azzera tutti i dati</button>'}</div></div>`;
 }
 function vDettaglio() {
   const p = PROG.find((x) => x.id === U.det); if (!p) return '';
-  return `<div class="ov" role="dialog" aria-modal="true" aria-label="${esc(p.titolo)}"><div style="position:relative;max-width:480px;margin:0 auto"><img src="${esc(p.foto)}" alt="" style="width:100%;height:260px;object-fit:cover;display:block"><button class="x gb" style="right:16px" data-a="chiudidet" aria-label="Chiudi">✕</button></div>
+  return `<div class="ov" role="dialog" aria-modal="true" aria-label="${esc(p.titolo)}"><div class="det-img" style="position:relative;max-width:480px;margin:0 auto"><img src="${esc(p.foto)}" alt="" style="width:100%;height:260px;object-fit:cover;display:block"><button class="x gb" style="right:16px" data-a="chiudidet" aria-label="Chiudi">✕</button></div>
   <div class="in" style="padding-top:16px"><span class="liv">${p.livello}</span><h2 style="margin-top:8px">${esc(p.titolo)}</h2><p class="vuoto">${esc(p.meta)}</p><p>${esc(p.descrizione)}</p>
   <div style="display:flex;flex-direction:column;gap:10px">${p.esercizi.map((e) => `<div class="riga"><img src="${esc(e.foto)}" alt="" style="width:64px;height:64px;border-radius:10px;object-fit:cover"><span style="flex:1"><b style="display:block">${esc(e.nome)}</b><small style="color:var(--accent);font-weight:700">${esc(e.dose)}</small><small style="display:block;color:var(--ink-muted)">${esc(e.spiega)}</small></span></div>`).join('')}</div>
   <button class="btn p" style="width:100%;margin-top:16px" data-a="inizia">Usa per ${GG[U.g]}</button></div></div>`;
@@ -510,11 +557,11 @@ function vGuida() {
     foto = e.foto; passo = 'Esercizio ' + (U.gi + 1) + ' di ' + L.length; fase = d.serie > 1 ? 'Serie ' + (t ? t.serie : 1) + ' di ' + d.serie : 'Una serie'; col = '#7fb0ff'; nome = esc(e.nome); sotto = esc(e.dose + ' · ' + e.spiega); tempo = mmss(rest); w = Math.round((1 - rest / d.sec) * 100);
     avanti = f.filter((x, j) => !x && j !== U.gi).length ? 'Avanti →' : 'Fine ✓'; playLbl = run ? 'Pausa' : 'Avvia'; }
   return `<div class="guida" role="dialog" aria-modal="true" aria-label="Modalità guidata"><div class="fx"><img src="${esc(foto)}" alt=""><span class="gb" style="left:20px;padding:6px 12px;font-size:13px;font-weight:700">${passo}</span><button class="gb x" style="right:16px;background:rgba(11,18,32,.6);color:#fff" data-a="chiudiguida" aria-label="Chiudi modalità guidata">✕</button></div>
-  <div class="cnt"><span style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${col}">${fase}</span><span style="font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.2">${nome}</span><span style="font-size:15px;opacity:.75">${sotto}</span>
+  <div class="gd"><div class="cnt"><span style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${col}">${fase}</span><span style="font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.2">${nome}</span><span style="font-size:15px;opacity:.75">${sotto}</span>
   <span class="tempo" id="gt" aria-live="off">${tempo}</span><span style="width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:10px"><span id="gb" style="display:block;height:100%;width:${w}%;background:${col};transition:width 1s linear"></span></span></div>
   <div class="ctr"><button data-a="greset" aria-label="Ricomincia la serie" style="width:56px;height:56px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center">${I.reset}</button>
   <button data-a="gplay" aria-label="${playLbl}" style="width:88px;height:88px;border:0;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transform:scale(1.6)">${run ? I.pausa : I.play}</button>
-  <button data-a="gavanti" style="height:56px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#0b1220;font-weight:700;font-size:16px">${avanti}</button></div></div>`;
+  <button data-a="gavanti" style="height:56px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#0b1220;font-weight:700;font-size:16px">${avanti}</button></div></div></div>`;
 }
 
 function render() {
