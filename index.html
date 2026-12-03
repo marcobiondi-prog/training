@@ -455,6 +455,7 @@ function msSync() {
   try {
     const k = [titolo, sotto, S().titolo, foto].join('|');
     if (k !== MSK || !ms.metadata) { MSK = k; ms.metadata = new MediaMetadata({ title: titolo, artist: sotto, album: S().titolo, artwork: [{ src: assoluto(foto), sizes: '512x512', type: 'image/jpeg' }, { src: assoluto('icon-v2-512.png'), sizes: '512x512', type: 'image/png' }] }); }
+    msTempo();
     ms.playbackState = attivo ? 'playing' : 'paused';
     if (ms.setPositionState) ms.setPositionState({ duration: Math.max(dur, 1), position: Math.min(Math.max(pos, 0), Math.max(dur, 1)), playbackRate: 1 });
   } catch (e) {}
@@ -468,7 +469,14 @@ function msSync() {
   h('previoustrack', () => { if (U.tmr) { const i = U.tmr.i; fermaTimer(); U.tmr = null; avviaEsercizio(i); render(); } });
   h('stop', () => { fermaTimer(); fermaRiposo(); U.tmr = null; render(); });
 })();
+function msTempo() {
+  const ms = navigator.mediaSession, m = ms && ms.metadata; if (!m) return;
+  const t = U.tmr, r = U.riposo, sec = r ? r.sec : t ? t.rest : null; if (sec == null) return;
+  const base = MSK.split('|')[0], nuovo = base + ' · ' + mmss(sec);
+  try { if (m.title !== nuovo) m.title = nuovo; } catch (e) {}
+}
 function aggiorna() {
+  msTempo();
   const t = U.tmr;
   if (t) {
     const d = durata(S().lista[t.i].dose), w = Math.round((1 - t.rest / d.sec) * 100) + '%';
