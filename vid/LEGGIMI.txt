@@ -1,2 +1,4 @@
-Video degli esercizi da Mixkit (mixkit.co) e Coverr (coverr.co), licenze gratuite.
+Video degli esercizi.
+- Mixkit (mixkit.co) e Coverr (coverr.co): licenze gratuite.
+- frontali, spalle-2, braccia, braccia-0, braccia-3, kickback, polpacci, glutei, spalle: autore Goulart, da wger.de, licenza CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Modifiche: tagliati a 8 s, senza audio, ridimensionati.
 Stesso nome della foto in img/ con estensione .mp4. Se un video manca, si vede la foto.

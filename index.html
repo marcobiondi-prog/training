@@ -570,7 +570,8 @@ function vProfilo() {
   <div class="sez"><b>Tema</b><div class="seg">${[['light', 'Chiaro'], ['dark', 'Scuro']].map(([v, t]) => `<button data-a="tema" data-v="${v}" aria-pressed="${D.tema === v}">${t}</button>`).join('')}</div></div>
   <div class="sez"><b>Riposo tra gli esercizi</b><div class="seg">${RIPOSI.map((s, i) => `<button data-a="rip" data-v="${i}" aria-pressed="${D.riposoIdx === i}">${s} s</button>`).join('')}</div></div>
   <div class="sez"><b>Dati</b><p class="vuoto">I tuoi progressi restano salvati in questo browser, anche dopo averlo chiuso.</p>
-  ${U.conferma ? '<div class="box"><p style="margin:0 0 12px">Cancellare schede, storico e statistiche? Non si può annullare.</p><div style="display:flex;gap:10px"><button class="btn s" data-a="noreset">Annulla</button><button class="btn p" style="background:#d23c3c" data-a="sireset">Cancella tutto</button></div></div>' : '<button class="btn s grande" data-a="chiedireset">Azzera tutti i dati</button>'}</div></div>`;
+  ${U.conferma ? '<div class="box"><p style="margin:0 0 12px">Cancellare schede, storico e statistiche? Non si può annullare.</p><div style="display:flex;gap:10px"><button class="btn s" data-a="noreset">Annulla</button><button class="btn p" style="background:#d23c3c" data-a="sireset">Cancella tutto</button></div></div>' : '<button class="btn s grande" data-a="chiedireset">Azzera tutti i dati</button>'}</div>
+  <p class="vuoto" style="margin-top:24px;font-size:12px">Video: Mixkit e Coverr (licenze gratuite); curl, alzate, tricipiti, polpacci, ponte glutei e distensioni: Goulart / wger.de, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a>, tagliati e compressi.</p></div>`;
 }
 function vDettaglio() {
   const p = PROG.find((x) => x.id === U.det); if (!p) return '';
