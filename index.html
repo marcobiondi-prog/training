@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(20px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom));overflow-x:clip}
 .vetro{background:color-mix(in srgb,var(--surface) 62%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--border)}
 .hero{position:absolute;left:0;right:0;top:210px;height:520px;overflow:hidden;pointer-events:none;z-index:0}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.55;animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both}
+.hero img{width:100%;height:125%;translate:0 calc(var(--py,0) * 1px - 20%);will-change:translate;object-fit:cover;object-position:center 30%;opacity:.55;animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 20%,transparent) 18%,color-mix(in srgb,var(--bg) 55%,transparent) 60%,var(--bg) 100%)}
 .z{position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
@@ -406,7 +406,7 @@ function avviaRiposo() {
   const tot = RIPOSI[D.riposoIdx]; U.riposo = { sec: tot, tot };
   TR = setInterval(() => {
     U.riposo.sec--;
-    if (U.riposo.sec <= 0) { fermaRiposo(); [660, 880, 1320].forEach((f, k) => bip(f, k * 0.18)); vibra([200, 100, 200, 100, 400]); if (U.guida) prossimo(); else render(); }
+    if (U.riposo.sec <= 0) { fermaRiposo(); [660, 880, 1320].forEach((f, k) => bip(f, k * 0.18)); vibra([200, 100, 200, 100, 400]); if (U.guida) prossimo(); else { const n = S().fatti.findIndex((x) => !x); if (n >= 0) avviaEsercizio(n); render(); } }
     else aggiorna();
   }, 1000);
 }
@@ -650,6 +650,11 @@ let sw = null;
 document.addEventListener('pointerdown', (e) => { const g = e.target.closest('#giorni'); if (!g || e.pointerType !== 'mouse') return; sw = { x: e.clientX, l: g.scrollLeft, el: g }; trascinato = false; });
 document.addEventListener('pointermove', (e) => { if (!sw) return; const dx = e.clientX - sw.x; if (Math.abs(dx) > 5) { trascinato = true; sw.el.style.scrollSnapType = 'none'; } sw.el.scrollLeft = sw.l - dx; });
 document.addEventListener('pointerup', () => { if (sw) { sw.el.style.scrollSnapType = ''; sw = null; } });
+(() => { const rm = matchMedia('(prefers-reduced-motion: reduce)'); let q = 0;
+  const px = () => { q = 0; const h = document.querySelector('.hero'); const fixed = h && getComputedStyle(h).position === 'fixed';
+    const y = rm.matches || fixed ? 0 : Math.min(scrollY * 0.4, (h ? h.offsetHeight : 520) * 0.25);
+    document.documentElement.style.setProperty('--py', y.toFixed(1)); };
+  addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(px); }, { passive: true }); px(); })();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (U.guida) { fermaTimer(); fermaRiposo(); U.tmr = null; U.guida = false; } else if (U.det) U.det = null; else if (U.crea) U.crea = null; else return; render(); } });
 const daHash = () => { const h = location.hash.slice(1); U.tab = ['oggi', 'programmi', 'storico', 'profilo'].includes(h) ? h : 'oggi'; U.anim = true; render(); };
 window.addEventListener('hashchange', daHash);
