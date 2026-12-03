@@ -434,7 +434,7 @@ function cambiaGiorno(i) { if (i === U.g) return; fermaTimer(); fermaRiposo(); U
 
 /* aggiornamenti leggeri ogni secondo */
 /* schermata di blocco e tendina di Android (Media Session) */
-let MSA = null;
+let MSA = null, MSK = '';
 const msAudio = () => {
   if (MSA) return MSA;
   const sr = 8000, n = sr * 10, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, t) => [...t].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
@@ -447,13 +447,14 @@ const assoluto = (u) => new URL(u, location.href).href;
 function msSync() {
   const ms = navigator.mediaSession; if (!ms) return;
   const t = U.tmr, r = U.riposo, L = S().lista, attivo = !!((t && t.run) || r);
-  if (!t && !r) { if (MSA) MSA.pause(); try { ms.playbackState = 'none'; ms.metadata = null; } catch (e) {} return; }
+  if (!t && !r) { if (MSA) MSA.pause(); MSK = ''; try { ms.playbackState = 'none'; ms.metadata = null; } catch (e) {} return; }
   try { if (attivo) { const a = msAudio(); if (a.paused) a.play().catch(() => {}); } else if (MSA) MSA.pause(); } catch (e) {}
   let titolo, sotto, foto, dur, pos;
-  if (r) { const nx = S().fatti.findIndex((x) => !x), e = L[nx] || L[0]; titolo = 'Riposo · ' + mmss(r.sec); sotto = 'Poi: ' + e.nome; foto = e.foto; dur = r.tot; pos = r.tot - r.sec; }
-  else { const e = L[t.i], d = durata(e.dose); titolo = e.nome + ' · ' + mmss(t.rest); sotto = (d.serie > 1 ? 'Serie ' + t.serie + ' di ' + d.serie : 'Una serie') + (t.run ? '' : ' · in pausa'); foto = e.foto; dur = d.sec; pos = d.sec - t.rest; }
+  if (r) { const nx = S().fatti.findIndex((x) => !x), e = L[nx] || L[0]; titolo = 'Riposo'; sotto = 'Poi: ' + e.nome; foto = e.foto; dur = r.tot; pos = r.tot - r.sec; }
+  else { const e = L[t.i], d = durata(e.dose); titolo = e.nome; sotto = (d.serie > 1 ? 'Serie ' + t.serie + ' di ' + d.serie : 'Una serie') + (t.run ? '' : ' · in pausa'); foto = e.foto; dur = d.sec; pos = d.sec - t.rest; }
   try {
-    ms.metadata = new MediaMetadata({ title: titolo, artist: sotto, album: S().titolo, artwork: [{ src: assoluto(foto), sizes: '512x512', type: 'image/jpeg' }, { src: assoluto('icon-v2-512.png'), sizes: '512x512', type: 'image/png' }] });
+    const k = [titolo, sotto, S().titolo, foto].join('|');
+    if (k !== MSK || !ms.metadata) { MSK = k; ms.metadata = new MediaMetadata({ title: titolo, artist: sotto, album: S().titolo, artwork: [{ src: assoluto(foto), sizes: '512x512', type: 'image/jpeg' }, { src: assoluto('icon-v2-512.png'), sizes: '512x512', type: 'image/png' }] }); }
     ms.playbackState = attivo ? 'playing' : 'paused';
     if (ms.setPositionState) ms.setPositionState({ duration: Math.max(dur, 1), position: Math.min(Math.max(pos, 0), Math.max(dur, 1)), playbackRate: 1 });
   } catch (e) {}
@@ -468,7 +469,6 @@ function msSync() {
   h('stop', () => { fermaTimer(); fermaRiposo(); U.tmr = null; render(); });
 })();
 function aggiorna() {
-  msSync();
   const t = U.tmr;
   if (t) {
     const d = durata(S().lista[t.i].dose), w = Math.round((1 - t.rest / d.sec) * 100) + '%';
