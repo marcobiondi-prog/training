@@ -669,6 +669,19 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (U.gu
 const daHash = () => { const h = location.hash.slice(1); U.tab = ['oggi', 'programmi', 'storico', 'profilo'].includes(h) ? h : 'oggi'; U.anim = true; render(); };
 window.addEventListener('hashchange', daHash);
 salva(); daHash();
+/* indietro di sistema: chiude ciò che è aperto o torna a Oggi, ma non esce dall'app */
+if (window.top === window) {
+  const guardia = () => history.pushState({ guardia: 1 }, '', location.href);
+  guardia();
+  window.addEventListener('popstate', () => {
+    if (U.guida) { fermaTimer(); fermaRiposo(); U.tmr = null; U.guida = false; render(); }
+    else if (U.det) { U.det = null; render(); }
+    else if (U.crea) { U.crea = null; render(); }
+    else if (U.conferma) { U.conferma = false; render(); }
+    else if (U.tab !== 'oggi') vai('oggi');
+    guardia();
+  });
+}
 }
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.ai|claudeusercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js'); } catch (e) {}
 </script>
