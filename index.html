@@ -119,6 +119,7 @@ h2{margin:0;font-size:22px;line-height:1.2}
 .inp{width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--border-strong);background:var(--surface);color:var(--ink);font:17px Arial,Helvetica,sans-serif;outline:none}
 .step{display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:999px;background:var(--muted-bg);padding:0 4px}
 .step button{width:36px;height:36px;border:0;border-radius:50%;background:var(--surface);font-weight:700;font-size:18px}
+.in-guida #app,.in-guida #nav{visibility:hidden}
 .guida{position:fixed;inset:0;z-index:9;background:#0b1220;color:#fff;display:flex;flex-direction:column}
 .guida .fx{position:relative;flex:0 0 min(42vh,360px)}
 .guida .fx img,.guida .fx video{width:100%;height:100%;object-fit:cover;display:block;background:#0b1220}
@@ -552,7 +553,6 @@ function vCrea() {
   <button class="btn p" style="flex:none;height:56px" data-a="salvacrea">Salva per ${GG[U.g]}</button></div></div>`;
 }
 const vid = (f) => String(f).replace(/^img\//, 'vid/').replace(/\.jpg$/, '.mp4');
-let GV = { src: '', t: 0 };
 function vGuida() {
   const L = S().lista, f = S().fatti;
   let foto, passo, fase, col, nome, sotto, tempo, w, run = false, avanti, playLbl;
@@ -578,10 +578,13 @@ function render() {
   if (U.tab === 'oggi' && U.riposo && !U.guida) ex += `<div class="riposo vetro" role="status"><b id="rs">${U.riposo.sec}</b><span style="flex:1;font-size:13px;color:var(--ink-muted)">Riposo prima del prossimo esercizio</span><button class="btn p" style="flex:none;padding:0 20px;height:44px" data-a="salta">Salta</button></div>`;
   if (U.det) ex += vDettaglio();
   if (U.crea) ex += vCrea();
-  const v0 = $('#gv'); if (v0) GV = { src: v0.getAttribute('src'), t: v0.currentTime };
+  const v0 = $('#gv');
   if (U.guida) ex += vGuida();
   $('#extra').innerHTML = ex;
-  const v = $('#gv'); if (v) { if (v.getAttribute('src') === GV.src) v.currentTime = GV.t; if (v.dataset.run === 'true') v.play().catch(() => {}); else v.pause(); }
+  document.body.classList.toggle('in-guida', !!U.guida);
+  let v = $('#gv');
+  if (v && v0 && v0.getAttribute('src') === v.getAttribute('src')) { v0.dataset.run = v.dataset.run; v.replaceWith(v0); v = v0; }
+  if (v) { if (v.dataset.run === 'true') v.play().catch(() => {}); else v.pause(); }
   document.body.style.overflow = U.det || U.crea || U.guida ? 'hidden' : '';
   $('#nav').innerHTML = [['oggi', 'Oggi'], ['programmi', 'Programmi'], ['storico', 'Storico'], ['profilo', 'Profilo']].map(([id, t]) => `<button data-a="tab" data-v="${id}" ${U.tab === id ? 'aria-current="page"' : ''}>${I[id]}${t}</button>`).join('');
 }
