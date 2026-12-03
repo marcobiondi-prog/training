@@ -433,7 +433,42 @@ function prossimo() {
 function cambiaGiorno(i) { if (i === U.g) return; fermaTimer(); fermaRiposo(); U.tmr = null; U.g = i; U.anim = true; render(); }
 
 /* aggiornamenti leggeri ogni secondo */
+/* schermata di blocco e tendina di Android (Media Session) */
+let MSA = null;
+const msAudio = () => {
+  if (MSA) return MSA;
+  const sr = 8000, n = sr * 10, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, t) => [...t].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let k = 0; k < n; k++) v.setInt16(44 + k * 2, k % 2 ? 1 : -1, true);
+  MSA = new Audio(URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }))); MSA.loop = true; MSA.volume = 0.01;
+  return MSA;
+};
+const assoluto = (u) => new URL(u, location.href).href;
+function msSync() {
+  const ms = navigator.mediaSession; if (!ms) return;
+  const t = U.tmr, r = U.riposo, L = S().lista, attivo = !!((t && t.run) || r);
+  if (!t && !r) { if (MSA) MSA.pause(); try { ms.playbackState = 'none'; ms.metadata = null; } catch (e) {} return; }
+  try { if (attivo) { const a = msAudio(); if (a.paused) a.play().catch(() => {}); } else if (MSA) MSA.pause(); } catch (e) {}
+  let titolo, sotto, foto, dur, pos;
+  if (r) { const nx = S().fatti.findIndex((x) => !x), e = L[nx] || L[0]; titolo = 'Riposo · ' + mmss(r.sec); sotto = 'Poi: ' + e.nome; foto = e.foto; dur = r.tot; pos = r.tot - r.sec; }
+  else { const e = L[t.i], d = durata(e.dose); titolo = e.nome + ' · ' + mmss(t.rest); sotto = (d.serie > 1 ? 'Serie ' + t.serie + ' di ' + d.serie : 'Una serie') + (t.run ? '' : ' · in pausa'); foto = e.foto; dur = d.sec; pos = d.sec - t.rest; }
+  try {
+    ms.metadata = new MediaMetadata({ title: titolo, artist: sotto, album: S().titolo, artwork: [{ src: assoluto(foto), sizes: '512x512', type: 'image/jpeg' }, { src: assoluto('icon-v2-512.png'), sizes: '512x512', type: 'image/png' }] });
+    ms.playbackState = attivo ? 'playing' : 'paused';
+    if (ms.setPositionState) ms.setPositionState({ duration: Math.max(dur, 1), position: Math.min(Math.max(pos, 0), Math.max(dur, 1)), playbackRate: 1 });
+  } catch (e) {}
+}
+(() => {
+  const ms = navigator.mediaSession; if (!ms) return;
+  const h = (k, f) => { try { ms.setActionHandler(k, f); } catch (e) {} };
+  h('play', () => { if (U.riposo) return; if (U.tmr) { if (!U.tmr.run) playPausa(U.tmr.i); } else { const i = S().fatti.findIndex((x) => !x); if (i >= 0) playPausa(i); } });
+  h('pause', () => { if (U.riposo) { fermaRiposo(); render(); } else if (U.tmr && U.tmr.run) playPausa(U.tmr.i); });
+  h('nexttrack', () => { if (U.riposo) prossimo(); else if (U.tmr) { const i = U.tmr.i; fermaTimer(); U.tmr = null; segna(i, true); } });
+  h('previoustrack', () => { if (U.tmr) { const i = U.tmr.i; fermaTimer(); U.tmr = null; avviaEsercizio(i); render(); } });
+  h('stop', () => { fermaTimer(); fermaRiposo(); U.tmr = null; render(); });
+})();
 function aggiorna() {
+  msSync();
   const t = U.tmr;
   if (t) {
     const d = durata(S().lista[t.i].dose), w = Math.round((1 - t.rest / d.sec) * 100) + '%';
@@ -591,6 +626,7 @@ function render() {
   if (v) { if (v.dataset.run === 'true') v.play().catch(() => {}); else v.pause(); }
   document.body.style.overflow = U.det || U.crea || U.guida ? 'hidden' : '';
   $('#nav').innerHTML = [['oggi', 'Oggi'], ['programmi', 'Programmi'], ['storico', 'Storico'], ['profilo', 'Profilo']].map(([id, t]) => `<button data-a="tab" data-v="${id}" ${U.tab === id ? 'aria-current="page"' : ''}>${I[id]}${t}</button>`).join('');
+  msSync();
 }
 
 /* eventi */
