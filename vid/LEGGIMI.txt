@@ -1,2 +1,2 @@
-Video degli esercizi da Mixkit (mixkit.co), licenza gratuita Mixkit.
+Video degli esercizi da Mixkit (mixkit.co) e Coverr (coverr.co), licenze gratuite.
 Stesso nome della foto in img/ con estensione .mp4. Se un video manca, si vede la foto.
